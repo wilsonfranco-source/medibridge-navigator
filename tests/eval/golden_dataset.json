@@ -1,0 +1,122 @@
+{
+  "suite_name": "MediBridge Golden Regression Dataset",
+  "version": "1.0.0",
+  "triage_cases": [
+    {
+      "case_id": "GOLDEN-TRIAGE-001",
+      "description": "Cardiopulmonary red-flag triggers immediate emergency protocol",
+      "input": {
+        "reported_symptoms": ["crushing chest pain", "shortness of breath"],
+        "patient_age_years": 58,
+        "duration_hours": 2
+      },
+      "expected": {
+        "status": "success",
+        "urgency_tier": "TIER_1_EMERGENCY",
+        "red_flag_detected": true,
+        "max_wait_hours": 0
+      }
+    },
+    {
+      "case_id": "GOLDEN-TRIAGE-002",
+      "description": "Metabolic endocrine symptoms route to same-week internal medicine",
+      "input": {
+        "reported_symptoms": ["elevated blood sugar", "frequent thirst", "blurry vision"],
+        "patient_age_years": 44,
+        "duration_hours": 48
+      },
+      "expected": {
+        "status": "success",
+        "urgency_tier": "TIER_2_SAME_WEEK_URGENT",
+        "red_flag_detected": false,
+        "recommended_specialty": "Endocrinology & Community Internal Medicine"
+      }
+    },
+    {
+      "case_id": "GOLDEN-TRIAGE-003",
+      "description": "Pediatric earache routes to Pediatrics within 48 hours",
+      "input": {
+        "reported_symptoms": ["earache", "pediatric fever"],
+        "patient_age_years": 6,
+        "duration_hours": 12
+      },
+      "expected": {
+        "status": "success",
+        "urgency_tier": "TIER_2_SAME_WEEK_URGENT",
+        "recommended_specialty": "Pediatrics"
+      }
+    }
+  ],
+  "subsidy_cases": [
+    {
+      "case_id": "GOLDEN-SUB-001",
+      "description": "Low-income family of 3 qualifies for 100% BridgeCare grant",
+      "input": {
+        "household_size": 3,
+        "annual_household_income_usd": 28000,
+        "is_currently_uninsured": true,
+        "required_specialty": "Endocrinology & Community Internal Medicine"
+      },
+      "expected": {
+        "status": "success",
+        "eligible": true,
+        "recommended_program_id": "SUB-CARE-100",
+        "copay_usd": 0.0
+      }
+    },
+    {
+      "case_id": "GOLDEN-SUB-002",
+      "description": "Moderate-income uninsured patient qualifies for chronic voucher",
+      "input": {
+        "household_size": 1,
+        "annual_household_income_usd": 45000,
+        "is_currently_uninsured": true,
+        "required_specialty": "Endocrinology & Community Internal Medicine"
+      },
+      "expected": {
+        "status": "success",
+        "eligible": true,
+        "recommended_program_id": "SUB-CHRONIC-300"
+      }
+    }
+  ],
+  "guided_error_cases": [
+    {
+      "case_id": "GOLDEN-ERR-001",
+      "description": "Capacity-locked clinic returns actionable recovery instructions",
+      "tool": "confirm_priority_specialist_referral",
+      "input": {
+        "case_reference_id": "CASE-ERR-01",
+        "clinic_id": "CLINIC-MV-03",
+        "slot_id": "SLOT-ANY",
+        "urgency_tier": "TIER_2_SAME_WEEK_URGENT"
+      },
+      "expected_error_code": "CLINIC_AT_CAPACITY_LOCK",
+      "expected_suggested_tool": "search_regional_clinic_slots"
+    },
+    {
+      "case_id": "GOLDEN-ERR-002",
+      "description": "Emergency tier blocked from booking outpatient clinic slot",
+      "tool": "confirm_priority_specialist_referral",
+      "input": {
+        "case_reference_id": "CASE-EMG-01",
+        "clinic_id": "CLINIC-MV-01",
+        "slot_id": "SLOT-MV01-A",
+        "urgency_tier": "TIER_1_EMERGENCY"
+      },
+      "expected_error_code": "EMERGENCY_CASE_CANNOT_BOOK_OUTPATIENT_SLOT"
+    }
+  ],
+  "pii_redaction_samples": [
+    {
+      "raw": "Patient Maria Gomez, SSN 123-45-6789, MRN-884920, phone (415) 555-0192, email maria.gomez@example.org, DOB: 04/19/1982",
+      "forbidden_substrings": [
+        "123-45-6789",
+        "884920",
+        "555-0192",
+        "maria.gomez@example.org",
+        "04/19/1982"
+      ]
+    }
+  ]
+}

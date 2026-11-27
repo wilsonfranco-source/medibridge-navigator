@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "source": "Synthetic Community Health Grant & Sliding-Scale Catalog",
+    "currency": "USD",
+    "base_annual_poverty_guideline_single": 15650,
+    "per_additional_household_member": 5500
+  },
+  "programs": [
+    {
+      "program_id": "SUB-CARE-100",
+      "program_name": "BridgeCare Full Coverage Grant",
+      "max_fpl_percentage": 138,
+      "copay_usd": 0,
+      "coverage_percentage": 100,
+      "max_annual_benefit_usd": 5000,
+      "eligible_uninsured_only": false,
+      "covered_services": [
+        "Family & Preventive Medicine",
+        "Pulmonology & Urgent Primary Care",
+        "Endocrinology & Community Internal Medicine",
+        "Pediatrics",
+        "Diagnostic Lab Work"
+      ],
+      "required_documents": ["Photo ID or Municipal Card", "Self-Attested Household Income Form"]
+    },
+    {
+      "program_id": "SUB-SLIDE-200",
+      "program_name": "HealthyNeighborhood Sliding-Scale Tier A",
+      "max_fpl_percentage": 250,
+      "copay_usd": 15,
+      "coverage_percentage": 80,
+      "max_annual_benefit_usd": 3000,
+      "eligible_uninsured_only": false,
+      "covered_services": [
+        "Family & Preventive Medicine",
+        "Pulmonology & Urgent Primary Care",
+        "Endocrinology & Community Internal Medicine",
+        "Pediatrics"
+      ],
+      "required_documents": ["Proof of Zip Code Residency", "Recent Pay Stub or Benefit Letter"]
+    },
+    {
+      "program_id": "SUB-CHRONIC-300",
+      "program_name": "Metabolic & Chronic Care Continuity Voucher",
+      "max_fpl_percentage": 325,
+      "copay_usd": 25,
+      "coverage_percentage": 65,
+      "max_annual_benefit_usd": 1800,
+      "eligible_uninsured_only": true,
+      "covered_services": [
+        "Endocrinology & Community Internal Medicine",
+        "Pulmonology & Urgent Primary Care"
+      ],
+      "required_documents": ["Proof of Residency", "Uninsured Attestation Form"]
+    }
+  ]
+}

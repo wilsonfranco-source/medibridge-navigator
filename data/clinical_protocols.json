@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "source": "Synthetic Open Community Triage Reference (Non-Clinical Demo Dataset)",
+    "version": "2026.1",
+    "disclaimer": "Strictly synthetic protocol rules for software engineering assessment. Not real medical advice."
+  },
+  "red_flag_keywords": [
+    "chest pain",
+    "crushing chest pressure",
+    "shortness of breath at rest",
+    "difficulty breathing",
+    "slurred speech",
+    "facial drooping",
+    "one-sided weakness",
+    "uncontrolled bleeding",
+    "loss of consciousness",
+    "fainting",
+    "suicidal thoughts",
+    "self-harm",
+    "severe allergic swelling"
+  ],
+  "protocols": [
+    {
+      "protocol_id": "PROT-CARD-001",
+      "category": "Cardiopulmonary Emergency",
+      "matched_symptoms": ["chest pain", "shortness of breath", "radiating arm pain", "jaw pressure"],
+      "urgency_tier": "TIER_1_EMERGENCY",
+      "max_wait_hours": 0,
+      "recommended_specialty": "Emergency Medicine",
+      "care_navigation_guidance": "Immediate emergency escalation required. Instruct individual to call 911 or proceed to the nearest emergency department immediately.",
+      "requires_human_escalation": true
+    },
+    {
+      "protocol_id": "PROT-RESP-102",
+      "category": "Acute Respiratory & Fever",
+      "matched_symptoms": ["persistent cough", "high fever", "wheezing", "sinus congestion", "sore throat"],
+      "urgency_tier": "TIER_2_SAME_WEEK_URGENT",
+      "max_wait_hours": 48,
+      "recommended_specialty": "Pulmonology & Urgent Primary Care",
+      "care_navigation_guidance": "Schedule urgent community clinic evaluation within 24-48 hours. Monitor hydration and temperature; escalate immediately if breathing difficulty develops.",
+      "requires_human_escalation": false
+    },
+    {
+      "protocol_id": "PROT-ENDO-204",
+      "category": "Chronic Metabolic & Endocrine Care",
+      "matched_symptoms": ["elevated blood sugar", "frequent thirst", "insulin refill needed", "fatigue", "blurry vision"],
+      "urgency_tier": "TIER_2_SAME_WEEK_URGENT",
+      "max_wait_hours": 72,
+      "recommended_specialty": "Endocrinology & Community Internal Medicine",
+      "care_navigation_guidance": "Arrange priority specialist or internal medicine visit within 72 hours for metabolic review and medication continuity navigation.",
+      "requires_human_escalation": false
+    },
+    {
+      "protocol_id": "PROT-DERM-305",
+      "category": "Routine Preventive & Dermatological Care",
+      "matched_symptoms": ["mild skin rash", "seasonal allergies", "annual wellness check", "vaccination inquiry", "joint stiffness"],
+      "urgency_tier": "TIER_3_ROUTINE_PRIMARY",
+      "max_wait_hours": 336,
+      "recommended_specialty": "Family & Preventive Medicine",
+      "care_navigation_guidance": "Eligible for standard preventive primary care appointment within 7-14 days.",
+      "requires_human_escalation": false
+    },
+    {
+      "protocol_id": "PROT-PEDI-210",
+      "category": "Pediatric Community Care",
+      "matched_symptoms": ["earache", "pediatric fever", "school physical", "childhood immunization"],
+      "urgency_tier": "TIER_2_SAME_WEEK_URGENT",
+      "max_wait_hours": 48,
+      "recommended_specialty": "Pediatrics",
+      "care_navigation_guidance": "Schedule pediatric community health visit within 48 hours; seek immediate emergency evaluation for lethargy or persistent high fever in infants.",
+      "requires_human_escalation": false
+    }
+  ]
+}

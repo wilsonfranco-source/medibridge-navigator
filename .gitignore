@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Secrets & local environment overrides (NEVER commit real secrets)
+.env
+.env.local
+*.pem
+*credentials*.json
+
+# Local runtime state & test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.adk/
+local_state/
+*.sqlite3
+*.db
+
+# Terraform state & provider binaries
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+terraform/.terraform.lock.hcl

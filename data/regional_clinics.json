@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "source": "Synthetic Regional Community Clinic Network Directory",
+    "region": "Metro Valley Synthetic Health District"
+  },
+  "clinics": [
+    {
+      "clinic_id": "CLINIC-MV-01",
+      "clinic_name": "Sunrise Community Health Center",
+      "zip_code": "94110",
+      "nearby_zip_codes": ["94110", "94103", "94112", "94114"],
+      "address": "410 Valencia Synthetic Ave, Suite 200",
+      "languages_supported": ["English", "Spanish", "Cantonese"],
+      "accepts_subsidy_programs": ["SUB-CARE-100", "SUB-SLIDE-200", "SUB-CHRONIC-300"],
+      "capacity_locked": false,
+      "specialties": [
+        "Family & Preventive Medicine",
+        "Endocrinology & Community Internal Medicine",
+        "Pediatrics"
+      ],
+      "available_slots": [
+        {"slot_id": "SLOT-MV01-A", "specialty": "Endocrinology & Community Internal Medicine", "iso_datetime": "2026-12-01T09:30:00Z", "hours_from_now": 24, "clinician": "Dr. Elena Rostova (Synthetic)"},
+        {"slot_id": "SLOT-MV01-B", "specialty": "Family & Preventive Medicine", "iso_datetime": "2026-12-03T14:00:00Z", "hours_from_now": 72, "clinician": "NP Marcus Vance (Synthetic)"},
+        {"slot_id": "SLOT-MV01-C", "specialty": "Pediatrics", "iso_datetime": "2026-12-01T15:30:00Z", "hours_from_now": 30, "clinician": "Dr. Priya Nair (Synthetic)"}
+      ]
+    },
+    {
+      "clinic_id": "CLINIC-MV-02",
+      "clinic_name": "Harborview Urgent & Pulmonary Clinic",
+      "zip_code": "94103",
+      "nearby_zip_codes": ["94103", "94110", "94107", "94102"],
+      "address": "880 Mission Synthetic Blvd, Floor 1",
+      "languages_supported": ["English", "Spanish", "Tagalog"],
+      "accepts_subsidy_programs": ["SUB-CARE-100", "SUB-SLIDE-200"],
+      "capacity_locked": false,
+      "specialties": [
+        "Pulmonology & Urgent Primary Care",
+        "Family & Preventive Medicine"
+      ],
+      "available_slots": [
+        {"slot_id": "SLOT-MV02-A", "specialty": "Pulmonology & Urgent Primary Care", "iso_datetime": "2026-12-01T11:00:00Z", "hours_from_now": 20, "clinician": "Dr. Samuel Okafor (Synthetic)"},
+        {"slot_id": "SLOT-MV02-B", "specialty": "Family & Preventive Medicine", "iso_datetime": "2026-12-04T10:15:00Z", "hours_from_now": 96, "clinician": "PA Hannah Lin (Synthetic)"}
+      ]
+    },
+    {
+      "clinic_id": "CLINIC-MV-03",
+      "clinic_name": "Oakridge Neighborhood Clinic (At Capacity)",
+      "zip_code": "94112",
+      "nearby_zip_codes": ["94112", "94110"],
+      "address": "1200 Geneva Synthetic Way",
+      "languages_supported": ["English", "Spanish"],
+      "accepts_subsidy_programs": ["SUB-CARE-100"],
+      "capacity_locked": true,
+      "specialties": [
+        "Family & Preventive Medicine",
+        "Pediatrics",
+        "Endocrinology & Community Internal Medicine"
+      ],
+      "available_slots": []
+    }
+  ]
+}
